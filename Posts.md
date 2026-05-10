@@ -4,7 +4,7 @@ URL args:
 * offset
 * limit (how many posts to return)
 
-Returns:
+Example:
 ```json
 [
   {
