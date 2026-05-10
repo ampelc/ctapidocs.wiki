@@ -1,4 +1,4 @@
-## POST https://api.codetorch.net/v1/posts/users/amp
+## GET https://api.codetorch.net/v1/posts/users/[Username]
 
 URL args:
 * offset
