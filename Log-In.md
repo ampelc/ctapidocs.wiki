@@ -13,7 +13,7 @@ Authenticate your account by sending a JSON payload with your login credentials.
 ```json
 {
   "identifier": "CodeTorch",
-  "password": "[your password here]"
+  "password": "correcthorsebatterystaple"
 }
 
 ```
