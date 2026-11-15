@@ -18,6 +18,8 @@ Authenticate your account by sending a JSON payload with your login credentials.
 
 ```
 
+*NOTE: This is not the real password of CodeTorch*
+
 ---
 
 ### Response
