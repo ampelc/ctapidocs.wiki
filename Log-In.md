@@ -1,9 +1,35 @@
-## POST https://api.codetorch.net/v1/auth/login
+## Authentication: POST `/v1/auth/login`
 
-Pass JSON, e.g.
-`{"identifier":"CodeTorch","password":"[your password here]"}`
+Authenticate your account by sending a JSON payload with your login credentials.
 
-This returns something like:
-`{"access_token":"abcdefghijklmnop...","achievement_progress_gained":null}`
+### Request
 
-**Keep the access_token!**  You need it to send requests. It is also set as the `refresh_token` cookie under the `.codetorch.net` domain.
+* **Method:** `POST`
+* **Endpoint:** `[https://api.codetorch.net/v1/auth/login](https://api.codetorch.net/v1/auth/login)`
+* **Content-Type:** `application/json`
+
+#### Example Payload
+
+```json
+{
+  "identifier": "CodeTorch",
+  "password": "[your password here]"
+}
+
+```
+
+---
+
+### Response
+
+A successful request returns an access token along with any achievement progress gained:
+
+```json
+{
+  "access_token": "abcdefghijklmnop...",
+  "achievement_progress_gained": null
+}
+
+```
+
+> **Important:** Save the `access_token` from the response body! You must include it in the headers of subsequent authenticated requests. Additionally, the server automatically sets a `refresh_token` cookie under the `.codetorch.net` domain.
