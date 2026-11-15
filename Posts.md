@@ -1,8 +1,14 @@
-# CodeTorch User Posts API Documentation
+Here is the updated Markdown documentation covering both user posts and normal posts (individual post lookups), complete with endpoints, request examples, and full JSON schemas for both.
+
+---
+
+# CodeTorch Posts API Documentation
 
 Base URL: `[https://api.codetorch.net/v1](https://api.codetorch.net/v1)`
 
-## Get User Posts
+---
+
+## 1. Get User Posts
 
 Retrieves a paginated list of posts authored by a specific user profile.
 
@@ -28,11 +34,9 @@ curl "https://api.codetorch.net/v1/posts/users/CodeTorch?limit=1&offset=0"
 | `limit` | Integer | Maximum number of posts to return in a single page (e.g., `1`). |
 | `offset` | Integer | Number of posts to skip for pagination (e.g., `0`). |
 
----
-
 ### Response Body (`200 OK`)
 
-Returns a JSON array containing post objects belonging to the specified user.
+Returns a JSON array containing post objects belonging to the specified user:
 
 ```json
 [
@@ -46,7 +50,7 @@ Returns a JSON array containing post objects belonging to the specified user.
       "is_premium": true
     },
     "post_type": "text",
-    "text_content": "<p>Hello everybody, <strong>I need your help</strong></p><p></p><p>I want CodeTorch to actually work, every single time. so i want to hear EVERY bug and EVERY complaint you have, even the tiny ones and the &#34;it&#39;s probably just me&#34; bugs/complaints (because no one ever bothers to report them).</p><p></p><p>Please answer this post with all your complaints and bugs, and if you see another bug you also encountered react or reply to that bug so I can know which ones are most common.</p><p></p><p>To make it possible for me to reproduce/fix them, if possible please include: </p><p>1. what you were doing</p><p>2. what happened vs what you expected</p><p>3. the project link if there is one</p><p>4. a screenshot</p><p></p><p>No report is too small or too &#34;dumb&#34;. i&#39;ll read all of them and i&#39;ll fix as many as possible in the next couple updates.</p>",
+    "text_content": "<p>Hello everybody, <strong>I need your help</strong></p><p></p><p>I want CodeTorch to actually work, every single time. so i want to hear EVERY bug and EVERY complaint you have...</p>",
     "media_urls": null,
     "created_at": "2026-11-09T04:46:40.285659Z",
     "loves_count": 52,
@@ -72,33 +76,103 @@ Returns a JSON array containing post objects belonging to the specified user.
 
 ---
 
-## User Post Schema Reference
+## 2. Get Single Post by ID (Normal Posts)
 
-Each object inside the user posts array contains the following properties:
+Retrieves the full details of a specific individual post by its unique numeric ID (supports text posts, polls, and interactive post structures).
+
+* **Endpoint:** `GET /posts/{id}`
+* **Example Request:**
+```bash
+curl "https://api.codetorch.net/v1/posts/1"
+
+```
+
+
+
+### Path Parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `id` | Integer | The unique numerical identifier of the target post (e.g., `1`). |
+
+### Response Body (`200 OK`)
+
+Returns a single JSON post object. Below is an example of a poll post retrieved directly via its ID:
+
+```json
+{
+  "id": 1,
+  "uuid": "33800c73-3a5b-42c7-aa17-f3e6b83778e6",
+  "author": {
+    "username": "CodeTorch",
+    "display_name": "CodeTorch",
+    "pfp": "https://assets.codetorch.net/pfp/7283681a-30c3-44d5-a4c3-1c5fdb3fac68.webp",
+    "is_premium": true
+  },
+  "post_type": "poll",
+  "text_content": "First Post!\r\nwhich is better?",
+  "media_urls": null,
+  "created_at": "2025-11-11T07:43:49.519488Z",
+  "loves_count": 32,
+  "reposts_count": 5,
+  "comments_count": 144,
+  "votes_count": 97,
+  "comments_disabled": false,
+  "is_loved": null,
+  "is_reposted": null,
+  "is_pinned": false,
+  "is_edited": false,
+  "edited_at": null,
+  "poll_data": {
+    "options": [
+      "CodeTorch",
+      "Scratch"
+    ],
+    "expires_at": "2025-12-11T07:43:49.496405"
+  },
+  "poll_results": {
+    "counts": [
+      43,
+      12
+    ],
+    "total": 55,
+    "voters": 55
+  },
+  "user_vote": null,
+  "user_votes": null,
+  "topic_id": null,
+  "reposted_post": null
+}
+
+```
+
+---
+
+## Data Schema Reference
 
 ### Author Object (`author`)
 
-* `username` (`string`): The handle of the post author.
-* `display_name` (`string`): The public display name of the author.
-* `pfp` (`string`): Direct asset URL to the author's profile picture.
-* `is_premium` (`boolean`): Indicates whether the author holds premium status.
+* `username` (`string`): Handle of the post author.
+* `display_name` (`string`): Public display name.
+* `pfp` (`string`): URL pointing to the user's profile picture asset.
+* `is_premium` (`boolean`): Whether the author has a premium account status.
 
-### Post Attributes
+### Post Object Structure
 
-* `id` (`integer`): Unique sequential identifier for the post.
-* `uuid` (`string`): Unique UUID for the post.
-* `author` (`object`): The profile details of the user who authored the post.
-* `post_type` (`string`): The format classification of the post (e.g., `"text"`, `"poll"`).
-* `text_content` (`string`): The body text of the post, formatted with HTML tags.
-* `media_urls` (`array` | `null`): Collection of attached media URLs, if any.
-* `created_at` (`string`): ISO 8601 timestamp marking when the post was created.
-* `loves_count` (`integer`): Total number of loves/likes received.
-* `reposts_count` (`integer`): Total number of times the post has been shared.
-* `comments_count` (`integer`): Total number of comments on the post.
-* `votes_count` (`integer`): Total votes cast (applicable if the post is a poll).
-* `comments_disabled` (`boolean`): Flag indicating if comments are turned off.
-* `is_pinned` (`boolean`): Flag indicating if the post is pinned to the top of the user's profile.
-* `is_edited` (`boolean`): Flag indicating if the post has been modified.
-* `edited_at` (`string` | `null`): Timestamp of the last edit, or `null` if unedited.
-* `poll_data` (`object` | `null`): Configuration and options for poll-type posts.
-* `poll_results` (`object` | `null`): Aggregated vote counts and total voters for polls.
+* `id` (`integer`): Unique sequential post ID.
+* `uuid` (`string`): Globally unique UUID for the post.
+* `author` (`object`): Nested author details object.
+* `post_type` (`string`): Type classification (e.g., `"text"`, `"poll"`).
+* `text_content` (`string`): Body text of the post (may include HTML tags or line breaks).
+* `media_urls` (`array` | `null`): Array of attached media URLs or `null` if none.
+* `created_at` (`string`): ISO 8601 timestamp of creation.
+* `loves_count` (`integer`): Total reaction/love count.
+* `reposts_count` (`integer`): Total share/repost count.
+* `comments_count` (`integer`): Total comment count.
+* `votes_count` (`integer`): Total vote count (populated for poll posts).
+* `comments_disabled` (`boolean`): Whether comments are locked/disabled.
+* `is_pinned` (`boolean`): Whether the post is pinned to a profile.
+* `is_edited` (`boolean`): Whether the post has been updated after publishing.
+* `edited_at` (`string` | `null`): Timestamp of the edit, or `null`.
+* `poll_data` (`object` | `null`): Contains poll `options` array and `expires_at` timestamp.
+* `poll_results` (`object` | `null`): Contains vote `counts`, `total` votes, and unique `voters`.
