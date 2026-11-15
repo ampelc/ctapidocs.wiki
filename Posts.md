@@ -1,7 +1,3 @@
-Here is the updated Markdown documentation covering both user posts and normal posts (individual post lookups), complete with endpoints, request examples, and full JSON schemas for both.
-
----
-
 # CodeTorch Posts API Documentation
 
 Base URL: `[https://api.codetorch.net/v1](https://api.codetorch.net/v1)`
